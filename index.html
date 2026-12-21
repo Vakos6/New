@@ -191,12 +191,23 @@
     const text = '🎁 Мой виш-лист:\n\n' + items.map(it =>
       `• ${it.title}${it.price ? ' — ' + it.price : ''}${it.note ? ' (' + it.note + ')' : ''}`
     ).join('\n');
-    if (tg) {
-      tg.sendData(JSON.stringify({ action: 'share', text }));
-      tg.close();
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (tg) tg.showAlert('Список скопирован! Вставь в чат и отправь.');
+        else alert('Список скопирован!');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (tg) tg.showAlert('Список скопирован!');
+        else alert('Список скопирован!');
+      });
     } else {
-      navigator.clipboard?.writeText(text);
-      alert('Список скопирован в буфер');
+      alert(text);
     }
   }
 
