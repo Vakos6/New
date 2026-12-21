@@ -16,6 +16,10 @@
     }
     h1 { font-size: 22px; margin-bottom: 4px; }
     .subtitle { font-size: 13px; opacity: 0.6; margin-bottom: 16px; }
+    .debug {
+      font-size: 11px; background: rgba(255,0,0,0.15); color: #ff5555;
+      padding: 8px; border-radius: 8px; margin-bottom: 12px; word-break: break-all;
+    }
     .form {
       background: var(--tg-theme-secondary-bg-color, #f2f2f2);
       border-radius: 12px; padding: 12px; margin-bottom: 16px;
@@ -91,6 +95,7 @@
 <body>
   <h1 id="heading">🎁 Мой виш-лист</h1>
   <div class="subtitle" id="subtitle">Добавляй желания и делись с друзьями</div>
+  <div id="debug" class="debug">DEBUG</div>
 
   <div id="viewBadge" class="view-badge" style="display:none">
     👀 Вы просматриваете чужой список. Можно только бронировать.
@@ -120,6 +125,12 @@
   const START_PARAM = tg?.initDataUnsafe?.start_param || '';
   const OWNER_ID = START_PARAM || MY_ID;
   const IS_OWNER = OWNER_ID === MY_ID;
+
+  document.getElementById('debug').textContent =
+    'DEBUG: start=' + (START_PARAM || 'пусто') +
+    ' | my=' + MY_ID +
+    ' | owner=' + OWNER_ID +
+    ' | isOwner=' + IS_OWNER;
 
   let items = [];
 
