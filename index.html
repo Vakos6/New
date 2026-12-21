@@ -14,66 +14,118 @@
       padding: 16px;
       min-height: 100vh;
     }
-    h1 { font-size: 22px; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; opacity: 0.6; margin-bottom: 16px; }
+    h1 { font-size: 24px; margin-bottom: 4px; font-weight: 700; }
+    .subtitle { font-size: 13px; opacity: 0.6; margin-bottom: 18px; }
     .form {
       background: var(--tg-theme-secondary-bg-color, #f2f2f2);
-      border-radius: 12px; padding: 12px; margin-bottom: 16px;
+      border-radius: 16px; padding: 14px; margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    input, textarea {
-      width: 100%; padding: 10px; border-radius: 8px;
-      border: 1px solid rgba(128,128,128,0.25);
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid rgba(128,128,128,0.2);
       background: var(--tg-theme-bg-color, #fff);
       color: var(--tg-theme-text-color, #000);
       font-size: 14px; margin-bottom: 8px; font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--tg-theme-button-color, #2481cc);
     }
     textarea { resize: vertical; min-height: 44px; }
     button {
-      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
       background: var(--tg-theme-button-color, #2481cc);
       color: var(--tg-theme-button-text-color, #fff);
       font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
     button:active { opacity: 0.8; }
+    .priority-row {
+      display: flex; gap: 6px; margin-bottom: 8px;
+    }
+    .priority-option {
+      flex: 1; padding: 8px 6px; border-radius: 8px; text-align: center;
+      font-size: 12px; cursor: pointer; border: 1px solid rgba(128,128,128,0.2);
+      background: var(--tg-theme-bg-color, #fff);
+      opacity: 0.6; transition: all 0.15s;
+      font-family: inherit;
+      color: var(--tg-theme-text-color, #000);
+    }
+    .priority-option.active {
+      opacity: 1; font-weight: 600;
+      border-color: var(--tg-theme-button-color, #2481cc);
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #fff);
+    }
     .item {
       background: var(--tg-theme-secondary-bg-color, #f2f2f2);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-      display: flex; gap: 10px; align-items: flex-start;
+      border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      transition: transform 0.1s;
     }
+    .item:active { transform: scale(0.99); }
     .item.done { opacity: 0.5; }
     .item.done .title { text-decoration: line-through; }
-    .item.reserved { border-left: 4px solid #f5a623; }
+    .item.reserved {
+      border-left: 4px solid #f5a623;
+      background: linear-gradient(90deg, rgba(245,166,35,0.08), transparent 40%);
+    }
+    .item.prio-high { border-left: 4px solid #ff3b30; }
+    .item.prio-normal { border-left: 4px solid #2481cc; }
+    .item.prio-low { border-left: 4px solid #8e8e93; }
+    .item.reserved.prio-high { border-left-color: #f5a623; }
+
     .check {
-      width: 24px; height: 24px; border-radius: 6px;
+      width: 24px; height: 24px; border-radius: 7px;
       border: 2px solid var(--tg-theme-button-color, #2481cc);
       flex-shrink: 0; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       font-size: 14px; color: var(--tg-theme-button-color, #2481cc); font-weight: bold;
+      margin-top: 2px;
     }
     .content { flex: 1; min-width: 0; }
+    .title-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
     .title { font-size: 15px; font-weight: 600; word-break: break-word; }
-    .price { font-size: 13px; color: var(--tg-theme-link-color, #2481cc); margin-top: 2px; }
-    .note { font-size: 13px; opacity: 0.7; margin-top: 4px; word-break: break-word; }
+    .badge {
+      font-size: 11px; padding: 2px 7px; border-radius: 6px;
+      font-weight: 600; white-space: nowrap;
+    }
+    .badge-high { background: rgba(255,59,48,0.15); color: #ff3b30; }
+    .badge-normal { background: rgba(36,129,204,0.15); color: #2481cc; }
+    .badge-low { background: rgba(142,142,147,0.15); color: #8e8e93; }
+    .price { font-size: 13px; color: var(--tg-theme-link-color, #2481cc); margin-top: 4px; font-weight: 600; }
+    .note { font-size: 13px; opacity: 0.75; margin-top: 4px; word-break: break-word; line-height: 1.4; }
     .link { font-size: 12px; margin-top: 4px; word-break: break-all; }
     .link a { color: var(--tg-theme-link-color, #2481cc); }
     .reserved-info {
-      font-size: 12px; margin-top: 6px; color: #f5a623; font-weight: 600;
+      font-size: 12px; margin-top: 8px; color: #f5a623; font-weight: 600;
+      background: rgba(245,166,35,0.12); padding: 4px 8px; border-radius: 6px;
+      display: inline-block;
     }
-    .actions { display: flex; gap: 6px; margin-top: 8px; }
+    .actions { display: flex; gap: 6px; margin-top: 10px; }
     .actions button {
-      width: auto; padding: 6px 10px; font-size: 12px; border-radius: 6px;
+      width: auto; padding: 7px 12px; font-size: 12px; border-radius: 8px;
       background: var(--tg-theme-button-color, #2481cc);
+      font-weight: 600;
     }
     .actions .unreserve {
-      background: var(--tg-theme-secondary-bg-color, #f2f2f2);
+      background: transparent;
       color: var(--tg-theme-text-color, #000);
-      border: 1px solid rgba(128,128,128,0.25);
+      border: 1px solid rgba(128,128,128,0.3);
     }
     .delete {
       background: none; border: none; color: #ff3b30;
       font-size: 18px; padding: 0 4px; cursor: pointer; width: auto;
+      flex-shrink: 0; opacity: 0.7;
     }
-    .empty { text-align: center; opacity: 0.5; padding: 32px 0; font-size: 14px; }
+    .delete:hover { opacity: 1; }
+    .empty {
+      text-align: center; opacity: 0.5; padding: 40px 0; font-size: 14px;
+    }
     .share-btn {
       margin-top: 8px;
       background: var(--tg-theme-secondary-bg-color, #f2f2f2);
@@ -83,8 +135,25 @@
     .status { font-size: 12px; opacity: 0.5; text-align: center; margin-top: 8px; }
     .view-badge {
       font-size: 12px; background: rgba(245,166,35,0.15);
-      color: #f5a623; padding: 6px 10px; border-radius: 8px;
-      margin-bottom: 12px; text-align: center;
+      color: #f5a623; padding: 8px 12px; border-radius: 10px;
+      margin-bottom: 14px; text-align: center; font-weight: 500;
+    }
+    .filter-row {
+      display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-btn {
+      padding: 6px 12px; border-radius: 20px; font-size: 12px;
+      border: 1px solid rgba(128,128,128,0.25);
+      background: var(--tg-theme-secondary-bg-color, #f2f2f2);
+      color: var(--tg-theme-text-color, #000);
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+      width: auto;
+    }
+    .filter-btn.active {
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #fff);
+      border-color: var(--tg-theme-button-color, #2481cc);
     }
   </style>
 </head>
@@ -101,7 +170,22 @@
     <input id="price" placeholder="Цена (необязательно)" maxlength="30">
     <input id="link" placeholder="Ссылка (необязательно)" maxlength="500">
     <textarea id="note" placeholder="Заметка (размер, цвет, пожелания)" maxlength="300"></textarea>
+
+    <div class="priority-row" id="priorityRow">
+      <div class="priority-option active" data-prio="normal" onclick="selectPrio('normal')">⭐ Было бы неплохо</div>
+      <div class="priority-option" data-prio="high" onclick="selectPrio('high')">🔥 Очень хочу</div>
+      <div class="priority-option" data-prio="low" onclick="selectPrio('low')">💭 Мечта</div>
+    </div>
+
     <button onclick="addItem()">Добавить желание</button>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Все</button>
+    <button class="filter-btn" data-filter="high" onclick="setFilter('high')">🔥 Очень хочу</button>
+    <button class="filter-btn" data-filter="normal" onclick="setFilter('normal')">⭐ Было бы неплохо</button>
+    <button class="filter-btn" data-filter="low" onclick="setFilter('low')">💭 Мечта</button>
+    <button class="filter-btn" data-filter="free" onclick="setFilter('free')">🟢 Свободно</button>
   </div>
 
   <div id="list"></div>
@@ -122,9 +206,26 @@
   const IS_OWNER = OWNER_ID === MY_ID;
 
   let items = [];
+  let selectedPrio = 'normal';
+  let currentFilter = 'all';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function selectPrio(p) {
+    selectedPrio = p;
+    document.querySelectorAll('#priorityRow .priority-option').forEach(el => {
+      el.classList.toggle('active', el.dataset.prio === p);
+    });
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(el => {
+      el.classList.toggle('active', el.dataset.filter === f);
+    });
+    render();
   }
 
   async function api(path, opts = {}) {
@@ -166,7 +267,8 @@
           link: document.getElementById('link').value.trim(),
           note: document.getElementById('note').value.trim(),
           done: false,
-          reserved: false
+          reserved: false,
+          priority: selectedPrio
         })
       });
       document.getElementById('title').value = '';
@@ -218,17 +320,32 @@
     } catch (e) { alert(e.message); }
   }
 
+  function prioBadge(p) {
+    if (p === 'high') return '<span class="badge badge-high">🔥 Очень хочу</span>';
+    if (p === 'low') return '<span class="badge badge-low">💭 Мечта</span>';
+    return '<span class="badge badge-normal">⭐ Было бы неплохо</span>';
+  }
+
   function render() {
     const el = document.getElementById('list');
-    if (!items.length) {
-      el.innerHTML = '<div class="empty">Пока пусто. Добавь первое желание ✨</div>';
+    let filtered = items;
+    if (currentFilter === 'free') filtered = items.filter(it => !it.reserved);
+    else if (currentFilter !== 'all') filtered = items.filter(it => (it.priority || 'normal') === currentFilter);
+
+    if (!filtered.length) {
+      el.innerHTML = '<div class="empty">' + (items.length ? 'В этой категории пусто' : 'Пока пусто. Добавь первое желание ✨') + '</div>';
       return;
     }
-    el.innerHTML = items.map(it => `
-      <div class="item ${it.done ? 'done' : ''} ${it.reserved ? 'reserved' : ''}">
+    el.innerHTML = filtered.map(it => {
+      const prio = it.priority || 'normal';
+      return `
+      <div class="item prio-${prio} ${it.done ? 'done' : ''} ${it.reserved ? 'reserved' : ''}">
         ${IS_OWNER ? `<div class="check" onclick="toggle('${it.id}', ${it.done})">${it.done ? '✓' : ''}</div>` : ''}
         <div class="content">
-          <div class="title">${esc(it.title)}</div>
+          <div class="title-row">
+            <div class="title">${esc(it.title)}</div>
+            ${prioBadge(prio)}
+          </div>
           ${it.price ? `<div class="price">💰 ${esc(it.price)}</div>` : ''}
           ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
           ${it.link ? `<div class="link">🔗 <a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.link)}</a></div>` : ''}
@@ -241,7 +358,8 @@
         </div>
         ${IS_OWNER ? `<button class="delete" onclick="del('${it.id}')">✕</button>` : ''}
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function shareList() {
