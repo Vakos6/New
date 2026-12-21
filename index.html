@@ -105,7 +105,7 @@
   </div>
 
   <div id="list"></div>
-  <button class="share-btn" onclick="shareList()">📤 Поделиться списком</button>
+  <button class="share-btn" onclick="shareList()">🔗 Скопировать ссылку</button>
   <div id="status" class="status"></div>
 
 <script>
@@ -246,28 +246,23 @@
 
   function shareList() {
     const link = `https://t.me/${BOT_USERNAME}?startapp=${OWNER_ID}`;
-    const text = `🎁 Мой виш-лист:\n\n` +
-      (items.length
-        ? items.map(it => `• ${it.title}${it.price ? ' — ' + it.price : ''}${it.reserved ? ' [занято]' : ''}`).join('\n')
-        : 'Пока пусто') +
-      `\n\nОткрыть и забронировать: ${link}`;
 
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
-        if (tg) tg.showAlert('Список со ссылкой скопирован! Вставь в чат и отправь.');
-        else alert('Список скопирован!');
+      navigator.clipboard.writeText(link).then(() => {
+        if (tg) tg.showAlert('Ссылка на виш-лист скопирована! Отправь её другу.');
+        else alert('Ссылка скопирована!');
       }).catch(() => {
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = link;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        if (tg) tg.showAlert('Список скопирован!');
-        else alert('Список скопирован!');
+        if (tg) tg.showAlert('Ссылка на виш-лист скопирована!');
+        else alert('Ссылка скопирована!');
       });
     } else {
-      alert(text);
+      alert(link);
     }
   }
 
