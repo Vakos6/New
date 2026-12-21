@@ -81,13 +81,22 @@
       border: 1px solid rgba(128,128,128,0.25);
     }
     .status { font-size: 12px; opacity: 0.5; text-align: center; margin-top: 8px; }
+    .view-badge {
+      font-size: 12px; background: rgba(245,166,35,0.15);
+      color: #f5a623; padding: 6px 10px; border-radius: 8px;
+      margin-bottom: 12px; text-align: center;
+    }
   </style>
 </head>
 <body>
-  <h1>🎁 Мой виш-лист</h1>
-  <div class="subtitle">Добавляй желания и делись с друзьями</div>
+  <h1 id="heading">🎁 Мой виш-лист</h1>
+  <div class="subtitle" id="subtitle">Добавляй желания и делись с друзьями</div>
 
-  <div class="form">
+  <div id="viewBadge" class="view-badge" style="display:none">
+    👀 Вы просматриваете чужой список. Можно только бронировать.
+  </div>
+
+  <div id="formBlock" class="form">
     <input id="title" placeholder="Название (например, Наушники)" maxlength="100">
     <input id="price" placeholder="Цена (необязательно)" maxlength="30">
     <input id="link" placeholder="Ссылка (необязательно)" maxlength="500">
@@ -105,7 +114,12 @@
 
   const SUPABASE_URL = 'https://pcdnloihbsrgjksjnksd.supabase.co';
   const SUPABASE_KEY = 'sb_publishable__45WjAkQKaz99OL_ofQdlA_Ho8GM9j1';
-  const USER_ID = tg?.initDataUnsafe?.user?.id || 0;
+  const BOT_USERNAME = 'vishlist_vakos_bot';
+
+  const MY_ID = String(tg?.initDataUnsafe?.user?.id || 0);
+  const START_PARAM = tg?.initDataUnsafe?.start_param || '';
+  const OWNER_ID = START_PARAM || MY_ID;
+  const IS_OWNER = OWNER_ID === MY_ID;
 
   let items = [];
 
@@ -129,7 +143,7 @@
 
   async function load() {
     try {
-      items = await api(`wishes?user_id=eq.${USER_ID}&order=created_at.desc`);
+      items = await api(`wishes?user_id=eq.${OWNER_ID}&order=created_at.desc`);
       document.getElementById('status').textContent = '';
       render();
     } catch (e) {
@@ -138,6 +152,7 @@
   }
 
   async function addItem() {
+    if (!IS_OWNER) return;
     const title = document.getElementById('title').value.trim();
     if (!title) return;
     try {
@@ -145,7 +160,7 @@
         method: 'POST',
         headers: { 'Prefer': 'return=representation' },
         body: JSON.stringify({
-          user_id: USER_ID,
+          user_id: Number(MY_ID),
           title,
           price: document.getElementById('price').value.trim(),
           link: document.getElementById('link').value.trim(),
@@ -165,6 +180,7 @@
   }
 
   async function toggle(id, done) {
+    if (!IS_OWNER) return;
     try {
       await api(`wishes?id=eq.${id}`, {
         method: 'PATCH',
@@ -195,6 +211,7 @@
   }
 
   async function del(id) {
+    if (!IS_OWNER) return;
     try {
       await api(`wishes?id=eq.${id}`, { method: 'DELETE' });
       await load();
@@ -209,7 +226,7 @@
     }
     el.innerHTML = items.map(it => `
       <div class="item ${it.done ? 'done' : ''} ${it.reserved ? 'reserved' : ''}">
-        <div class="check" onclick="toggle('${it.id}', ${it.done})">${it.done ? '✓' : ''}</div>
+        ${IS_OWNER ? `<div class="check" onclick="toggle('${it.id}', ${it.done})">${it.done ? '✓' : ''}</div>` : ''}
         <div class="content">
           <div class="title">${esc(it.title)}</div>
           ${it.price ? `<div class="price">💰 ${esc(it.price)}</div>` : ''}
@@ -222,20 +239,22 @@
               : `<button onclick="reserve('${it.id}')">Забронировать</button>`}
           </div>
         </div>
-        <button class="delete" onclick="del('${it.id}')">✕</button>
+        ${IS_OWNER ? `<button class="delete" onclick="del('${it.id}')">✕</button>` : ''}
       </div>
     `).join('');
   }
 
   function shareList() {
-    if (!items.length) return alert('Список пуст');
-    const text = '🎁 Мой виш-лист:\n\n' + items.map(it =>
-      `• ${it.title}${it.price ? ' — ' + it.price : ''}${it.note ? ' (' + it.note + ')' : ''}${it.reserved ? ' [занято]' : ''}`
-    ).join('\n');
+    const link = `https://t.me/${BOT_USERNAME}?startapp=${OWNER_ID}`;
+    const text = `🎁 Мой виш-лист:\n\n` +
+      (items.length
+        ? items.map(it => `• ${it.title}${it.price ? ' — ' + it.price : ''}${it.reserved ? ' [занято]' : ''}`).join('\n')
+        : 'Пока пусто') +
+      `\n\nОткрыть и забронировать: ${link}`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
-        if (tg) tg.showAlert('Список скопирован! Вставь в чат и отправь.');
+        if (tg) tg.showAlert('Список со ссылкой скопирован! Вставь в чат и отправь.');
         else alert('Список скопирован!');
       }).catch(() => {
         const ta = document.createElement('textarea');
@@ -250,6 +269,12 @@
     } else {
       alert(text);
     }
+  }
+
+  if (!IS_OWNER) {
+    document.getElementById('formBlock').style.display = 'none';
+    document.getElementById('viewBadge').style.display = 'block';
+    document.getElementById('subtitle').textContent = 'Список желаний друга — можно бронировать';
   }
 
   load();
